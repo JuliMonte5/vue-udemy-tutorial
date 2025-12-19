@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import ButtonComponent from './components/ButtonComponent.vue'
+
 const objArr = [
   {
     fruit: 'Apple',
@@ -17,11 +20,9 @@ const objArr = [
   },
 ]
 
-let hideObject = false
+const hideObject = ref(false)
 
-const handleClick = () => {
-  hideObject = !hideObject
-}
+const handleClick = () => (hideObject.value = !hideObject.value)
 
 const obj = {
   fruit: 'Banana',
@@ -31,7 +32,7 @@ const obj = {
 </script>
 
 <template>
-  <button :class="hideObject ? 'pressed' : ''" @click="handleClick">Hide Object Iteration</button>
+  <ButtonComponent @handleButton="handleClick" :hideObject="hideObject" />
   <div class="uls">
     <h2>Test for object array</h2>
     <ul>
@@ -63,26 +64,5 @@ h1 {
 .uls {
   display: flex;
   flex-direction: column;
-}
-
-button {
-  width: fit-content;
-  height: fit-content;
-  justify-self: center;
-  align-self: center;
-  padding: 1rem;
-  border: 1px solid;
-  border-radius: 5px;
-  background-color: #fca311;
-  font-weight: 400;
-}
-
-button:hover {
-  cursor: pointer;
-  color: #fff;
-}
-
-button.pressed {
-  color: #fff;
 }
 </style>
