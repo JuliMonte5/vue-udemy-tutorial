@@ -3,13 +3,16 @@ import { computed } from 'vue'
 
 const props = defineProps<{
   hideObject: boolean
+  label: string
 }>()
 
 const buttonClass = computed(() => (props.hideObject ? 'pressed' : ''))
+
+const emits = defineEmits(['handleButtonClick'])
 </script>
 
 <template>
-  <button @click="$emit('handleButton')" :class="buttonClass">Hide Object Iteration</button>
+  <button @click="emits('handleButtonClick')" :class="buttonClass">{{ label }}</button>
 </template>
 
 <style>

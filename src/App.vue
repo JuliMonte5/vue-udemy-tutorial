@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ButtonComponent from './components/ButtonComponent.vue'
+import CountComponent from './components/CountComponent.vue'
+import { useMainStore } from './store/mainStore'
 
 const objArr = [
   {
@@ -24,6 +26,8 @@ const hideObject = ref(false)
 
 const handleClick = () => (hideObject.value = !hideObject.value)
 
+const handleIncrement = useMainStore().increment
+
 const obj = {
   fruit: 'Banana',
   price: 3.0,
@@ -32,7 +36,16 @@ const obj = {
 </script>
 
 <template>
-  <ButtonComponent @handleButton="handleClick" :hideObject="hideObject" />
+  <ButtonComponent
+    @handleButtonClick="handleClick"
+    :hideObject="hideObject"
+    label="Hide Object Iteration"
+  />
+  <ButtonComponent
+    @handleButtonClick="handleIncrement"
+    :hideObject="hideObject"
+    label="Increment Counter"
+  />
   <div class="uls">
     <h2>Test for object array</h2>
     <ul>
@@ -53,6 +66,7 @@ const obj = {
         </li>
       </template>
     </ul>
+    <CountComponent />
   </div>
 </template>
 
